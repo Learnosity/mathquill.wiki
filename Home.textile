@@ -54,3 +54,7 @@ All the CSS is in mathquill.css.
 #* as well as what the MathCommand's constructor does in backend.js
 
 And you should be set to figure out everything else from here!
+
+h2. License
+
+"GNU Lesser General Public License":http://www.gnu.org/licenses/lgpl.html
