@@ -2,7 +2,7 @@ Please note that this is an alpha version, so bugs and unimplemented features ar
 
 (Powered by jQuery, v1.4+ required. Get it from http://jquery.com.)
 
-USAGE:
+h2. Usage:
 
 All you need is a script include in your header:
 
@@ -16,7 +16,7 @@ Note that for dynamically created elements, you will need to call our jQuery plu
 
 @$('<some set of dynamically created elements>').mathquill();@
 
-UNDERSTANDING THE CODE:
+h3. Understanding The Code
 
 All the JavaScript that you actually want to read is in src/, build/ just contains a cat'ed (and eventually, minified) version of all that.
 
