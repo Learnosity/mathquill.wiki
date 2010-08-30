@@ -17,3 +17,5 @@ Fonts to check out:
 # "MathTime":http://www.pctex.com/mtpro2.html#Pricing looks _amazing_ but costs like $100+ and might not be available in Unicode
 
 Also, "cufon":http://wiki.github.com/sorccu/cufon/about is a library that renders fonts with @<canvas>@ and VML, looks pretty cool, apparently uses "RaphaelJS":http://raphaeljs.com/reference.html#registerFont, should try it out.
+
+"Online Font Convert":http://onlinefontconverter.com/myfonts.php converts to/from many more font formats than others.
