@@ -1,8 +1,9 @@
 h3. The Quest for Unicode Math Fonts
 
+Currently using "Symbola":http://users.teilar.gr/~g1951d/ (formerly Unicode Symbols), implements everything I've tested for, though the .eot doesn't seem to work.
+
 Fonts tried and failed:
-# "Quivira":http://quivira-font.com/ implements everything I've tested for, but I couldn't convert it to .eot for MSIE.
-# "Symbola":http://users.teilar.gr/~g1951d/ (formerly Unicode Symbols) also implements everything and is currently in use, but is horridly aliased in Windows.
+# "Quivira":http://quivira-font.com/ also implements everything, but I couldn't convert it to .eot for MSIE.
 
 Fonts to check out:
 # "Official AMS-backed STIX fonts project":http://www.stixfonts.org/ ("see also":http://www.ams.org/STIX/)
