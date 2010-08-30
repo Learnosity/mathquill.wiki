@@ -1,0 +1,36 @@
+_The quick-and-dirty: event bubbling is faked in the math DOM, @keypress@ remembers the last @keydown@ event_
+
+h3. Keyboard event handling control flow and API
+
+Getting keyboard events to work for normal and special keys, for both a tap and holding down, is stupidly hard. According to "this excellent resource":http://unixpapa.com/js/key.html, the main hurdles that affect this project are as follows:
+* In most browsers, 
+** it's easier to tell special keys (like arrow keys, backspace, tab etc) apart from text entry with the @keydown@ event object
+** but it's easier to tell what character was typed for text entry with the @keypress@ event object
+* Unfortunately,
+** some browsers, for special keys, only trigger @keydown@
+** other browsers, when you hold down a key, only repeatedly trigger @keypress@
+* Furthermore, some browsers will only prevent default if @onkeypress@ returns false and ignore what @onkeydown@ returns
+
+We provide an abstraction that is cross-browser but doesn't use browser-sniffing to hide these inconsistencies from "higher-level" handlers that actually deal with text entry and backspaces and stuff:
+* The actual event handlers bound to the jQuery object (and hence, the HTML DOM Element) of the root math element share a closured @lastKeydnEvt@ object. 
+** @onkeydown@, the event object is stored in the shared closured variable, and a property @happened@ is added to it that serves as a flag.
+*** Then the keydown event handler on the cursor's parent MathElement is triggered, and the return value stored as a property @returnValue@ of @lastKeydnEvt@
+** @onkeypress@, we want to check if @keydown@ was triggered since the last @keypress@
+*** so check the @lastKeydnEvt.happened@ flag
+**** if true, set it to false
+**** else false, trigger the keydown event handler of the cursor's parent with @lastKeydnEvt@
+*** now check @lastKeydnEvt.returnValue@
+**** if true, trigger keypress on the cursor's parent and return it's return value
+**** else false, immediately return false
+* The keydown and keypress event handlers inherited by all MathElements from @MathElement.prototype@ just <a href="http://en.wikipedia.org/wiki/Tail_call">tail call</a>s the parent's keydown/keypress handler
+** The root math block overrides it's keydown and keypress event handlers to call the cursor's various write and backspace etc methods
+** Since the event bubbles up starting from the cursor's parent, MathElements like LatexCommandInput can override their keydown and keypress event handlers to do stuff when the cursor is in them and the user types something
+*** Such MathElement key event handlers that don't want to cancel the bubbling of the event are required to explicitly fake the bubbling by calling the key event handlers of their parent MathElement
+**** They can cancel the bubbling of the event by simply not calling their parent's event handlers
+*** They are also required to return either true or false depending on whether they wish to continue or prevent default, respectively
+**** they may not return any other value, like @undefined@, as would be returned if they don't specify a return value
+***** (as currently implemented, returning @undefined@ has the expected result @onkeypress@, where it is passed directly to jQuery's events framework, but doing so @onkeydown@ results in @keypress@ not being triggered--don't count on it, though, this is supposed to be an invisible implementation detail)
+**** (here, the "default" actions being prevented include bubbling of the event in the HTML DOM--this is supposed to be it's own little self-contained Math DOM that dosn't know about the surrounding HTML, so whenever it wants to prevent the browser from dealing with an event, it also won't want the rest of the page to deal with it)
+
+Tested (and confirmed working) on Mac for Safari 4, Opera 10.5, Chrome 5, Camino 2, Firefox 3.6, even OmniWeb 5.
+TODO: test in Windows browsers
