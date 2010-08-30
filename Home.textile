@@ -42,9 +42,9 @@ All the CSS is in mathquill.css.
 ##* and how that calls Cursor.prototype.insertNew()
 ##* and what Cursor.prototype.insertNew() does to commands and the tree.
 
-3. Once you've seen what the Math DOM tree is supposed to be like, how we traverse and
-    manipulate it, and how commands are created and inserted, you can read through commands.js
-    * perhaps comparing notes with what Cursor.prototype.insertNew() does
-    * as well as what the MathCommand's constructor does in backend.js
+# Once you've seen what the Math DOM tree is supposed to be like, how we traverse and
+  manipulate it, and how commands are created and inserted, you can read through commands.js
+#* perhaps comparing notes with what Cursor.prototype.insertNew() does
+#* as well as what the MathCommand's constructor does in backend.js
 
 And you should be set to figure out everything else from here!
