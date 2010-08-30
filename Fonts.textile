@@ -1,4 +1,4 @@
-h2. The Quest for Unicode Math Fonts
+h3. The Quest for Unicode Math Fonts
 
 Fonts tried and failed:
 # "Quivira":http://quivira-font.com/ implements everything I've tested for, but I couldn't convert it to .eot for MSIE.
