@@ -26,7 +26,6 @@ All the CSS is in mathquill.css.
 #* What you want to pay attention to is the structure of the Math DOM tree,
    and the choice of utility methods of the nodes in the tree.
 #* Some of the initialization code is a bit obscure, don't worry about it.
-
 # With that in mind, you can now understand Cursor's tree traversal and manipulation methods in frontend.js.
 ## Before you dig in to Cursor.prototype, take peek at RootMathBlock.prototype.keydown()
 ##* ignore the arcane logic and find calls to Cursor's methods where it's blatantly obvious
@@ -41,7 +40,6 @@ All the CSS is in mathquill.css.
 ## Now check out how RootMathBlock.prototype.keypress() calls Cursor.prototype.write()
 ##* and how that calls Cursor.prototype.insertNew()
 ##* and what Cursor.prototype.insertNew() does to commands and the tree.
-
 # Once you've seen what the Math DOM tree is supposed to be like, how we traverse and
   manipulate it, and how commands are created and inserted, you can read through commands.js
 #* perhaps comparing notes with what Cursor.prototype.insertNew() does
