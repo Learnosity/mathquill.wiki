@@ -7,6 +7,7 @@ Fonts tried and failed:
 
 Fonts to check out:
 # "Official AMS-backed STIX fonts project":http://www.stixfonts.org/ ("see also":http://www.ams.org/STIX/)
+## "Using STIX fonts with @font-face":http://hublog.hubmed.org/archives/001931.html
 # "Mozilla MathML":https://developer.mozilla.org/en/Mozilla_MathML_Project/Fonts STIX official fonts? Seems to have a lot of info, including links to Asana and a download link for the STIX beta fonts
 # "Huge list of what appear to be promising fonts":http://cg.scs.carleton.ca/~luc/math.html
     A quick search for 'unicode' turned up:
