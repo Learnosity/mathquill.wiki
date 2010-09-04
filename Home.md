@@ -1,10 +1,10 @@
 Please note that this is an alpha version, so bugs and unimplemented features
 are all over the place.
 
-(Powered by jQuery, v1.4+ required. Get it from [[http://jquery.com]].)
-
 Usage
 -----
+
+(Note: Requires [jQuery 1.4](http://jquery.com).)
 
 All you need is a script include in your header:
 
@@ -37,38 +37,50 @@ Any element that has been MathQuill-ified can be reverted:
 Understanding The Code
 ----------------------
 
-All the CSS is in mathquill.css. Most of it's pretty straightforward, although
-fractions and a few other things are somewhat arcane. In particular, see
-[[Fonts]] and [[Fractions]].
+All the CSS is in `mathquill.css`. Most of it's pretty straightforward, although
+fractions and a few other things are somewhat arcane. In particular, see [[Fonts]] and [[Fractions]].
 
-All the JavaScript that you actually want to read is in src/, build/ just contains a cat'ed (and eventually, minified) version of all that.
+All the JavaScript that you actually want to read is in `src/`, `build/` just
+contains a cat'ed (and eventually, minified) version of all that.
 
-1. To get a general idea of our program model, you want to start by skimming backend.js.
-    * What you want to pay attention to is the structure of the Math DOM tree,
-      and the choice of utility methods of the nodes in the tree.
+1. First, skim `baseclasses.js` to get an idea of the virtual "math DOM".
+    * Look over the structure of the virtual DOM tree and the utility methods on
+      the nodes in the tree.
     * Some of the initialization code is a bit obscure, don't worry about it.
-2. With that in mind, you can now understand Cursor's tree traversal and manipulation methods in frontend.js.
-    1. Before you dig in to Cursor.prototype, take peek at RootMathBlock.prototype.keydown()
-        * ignore the arcane logic and find calls to Cursor's methods where it's blatantly obvious
-          what they're supposed to do, such as .moveLeft() when the left key is pressed
-        * don't worry about the abstraction layer between our keydown and keypress
-          event handling system and jQuery's (which corresponds much more closely to
-          the actual HTML DOM's) until later. (See [[Keyboard Events]].)
-    2. after that, you can read through Cursor's Math DOM tree traversal and manipulation methods.
-        * they pretty much just do what they say on the tin
-        * after seeing how they're called (in RootMathBlock.prototype.keydown()) it
-          should be pretty obvious what each of them are supposed to do
-    3. Now check out how RootMathBlock.prototype.keypress() calls Cursor.prototype.write()
-        * and how that calls Cursor.prototype.insertNew()
-        * and what Cursor.prototype.insertNew() does to commands and the tree.
-3. Once you've seen what the Math DOM tree is supposed to be like, how we traverse and
-    manipulate it, and how commands are created and inserted, you can read through commands.js
-    * perhaps comparing notes with what Cursor.prototype.insertNew() does
-    * as well as what the MathCommand's constructor does in backend.js
+2. Next is how the virtual cursor deals with the DOM in `cursor.js`.
+    1. Start by reading through the tree traversal and manipulation methods
+       * they pretty much just do what they say on the tin
+       * you may want to take a peek at how they're called by
+         `RootMathBlock.prototype.keydown()` in `rootelements.js`
+         - just the calls where it's obvious what it's supposed to do, like
+           `cursor.moveLeft()` when the left key is pressed
+         - you don't have to worry about the complicated event logic yet
+    2. Now check out how `RootMathBlock.prototype.keypress()` calls
+       `Cursor.prototype.write()`
+        * and how that calls `Cursor.prototype.insertNew()`
+        * and what `Cursor.prototype.insertNew()` does to commands and the tree.
+3. Once you've seen what the virtual DOM tree is like, how it is traversed and
+   manipulated it, and how commands are created and inserted, you can look
+   over `commands.js`
+   * perhaps comparing with what `Cursor.prototype.insertNew()` does
+   * as well as what the `MathCommand`'s constructor does in `baseclasses.js`
 
-And you should be set to figure out everything else from here!
+And you should be set to figure out almost everything else!
 
-License
--------
+Some comments that are too high-level to put in the code:
+* Event delegation is used twice:
+  - in the HTML DOM, the root `span` element of each MathQuill thing is
+    delegated all the events in it's own MathQuill thing
+    + keyboard events usually end up triggering their analogue in the virtual
+      DOM on the virtual cursor, which then bubble upwards
+  - in the virtual math DOM, the root MathElement is delegated most of these
+    virtual keyboard events
+    + for example, `RootMathBlock.prototype.keydown()`
+    + some special commands do intercept these events, though
+* Keyboard events are very inconsistent between browsers, so `rootelements.js`
+  has some complicated but very successful logic, as documented in [[Keyboard Events]].
+
+Open-Source License
+-------------------
 
 [GNU Lesser General Public License](http://www.gnu.org/licenses/lgpl.html)
