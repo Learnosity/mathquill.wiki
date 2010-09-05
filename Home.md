@@ -34,8 +34,7 @@ Any element that has been MathQuill-ified can be reverted:
 
 `$('.mathquill-embedded-latex').mathquill('revert');`
 
-Understanding The Code
-----------------------
+<h2 id="UnderstandingTheCode">Understanding The Code</h2>
 
 All the CSS is in `mathquill.css`. Most of it's pretty straightforward, although
 fractions and a few other things are somewhat arcane. In particular, see [[Fonts]] and [[Fractions]].
