@@ -31,7 +31,6 @@ We provide an abstraction that is cross-browser but doesn't use browser-sniffing
 **** They can cancel the bubbling of the event by simply not calling their parent's event handlers
 *** They are also **_required_** to return either @true@ or @false@ depending on whether they wish to continue or prevent default, respectively
 **** they may not return any other value, like @undefined@, as would be returned if they don't specify a return value
-***** (as currently implemented, returning @undefined@ has the expected result @onkeypress@, where it is passed directly to jQuery's events framework, but doing so @onkeydown@ results in @keypress@ not being triggered--don't count on it, though, this is supposed to be an invisible implementation detail)
 **** (here, the "default" actions being prevented include bubbling of the event in the HTML DOM--this is supposed to be it's own little self-contained Math DOM that dosn't know about the surrounding HTML, so whenever it wants to prevent the browser from dealing with an event, it also won't want the rest of the page to deal with it)
 
 Tested (and confirmed working) on Mac for Safari 4, Opera 10.5, Chrome 5, Camino 2, Firefox 3.6, even OmniWeb 5.
