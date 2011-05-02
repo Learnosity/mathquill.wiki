@@ -4,7 +4,7 @@ are all over the place.
 Usage
 -----
 
-(Note: Requires [jQuery 1.4](http://jquery.com).)
+(Note: Requires [jQuery ~> 1.4.3](http://jquery.com).)
 
 All you need is a script include in your header:
 
