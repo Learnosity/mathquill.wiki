@@ -3,6 +3,7 @@ _The quick-and-dirty: event bubbling is faked in the math DOM, `keypress` rememb
 ### Keyboard event handling control flow and API
 
 Getting keyboard events to work for normal and special keys, for both a tap and holding down, is stupidly hard. According to [this excellent resource](http://unixpapa.com/js/key.html), the main hurdles that affect this project are as follows:
+
 * In most browsers,
     * it's only possible to reliably tell special keys (like arrow keys, backspace, tab etc) apart from text entry with the `keydown` event object
         * e.g. on `keypress` the keycodes for the left, up, right and down arrow keys are identical to that of `%`, `&`, `'` and `(`, respectively
@@ -12,6 +13,7 @@ Getting keyboard events to work for normal and special keys, for both a tap and 
     * some browsers, when you hold down a key, only repeatedly trigger `keypress`
 
 We provide an abstraction that is cross-browser but doesn't use browser-sniffing to hide these inconsistencies from "higher-level" handlers that actually deal with text entry and backspaces and stuff:
+
 * The actual event handlers bound to the jQuery object (and hence, the HTML DOM Element) of the root math element share a closured `lastKeydn` object. 
     * `onkeydown`, store the event object at `lastKeydn.evt` and set the `lastKeydn.happened` flag before triggering the `keydown()` event handler on the cursor's parent MathElement
     * `onkeypress`, check that `keypress` is not being repeatedly triggered without `keydown` by checking if `keydown` was triggered since the last `keypress`
