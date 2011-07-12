@@ -1,6 +1,6 @@
 h3. The Quest for Unicode Math Fonts
 
-Currently using "Symbola":http://users.teilar.gr/~g1951d/ by George Douros free for any use, implements everything I've tested for, and even .eot works.
+Currently using "Symbola":http://users.teilar.gr/~g1951d/ by George Douros free for any use, implements everything I've tested for, and even the @.eot@ works.
 
 Fonts tried and failed:
 # "Quivira":http://quivira-font.com/ also implements everything, but I couldn't convert it to .eot for MSIE.
