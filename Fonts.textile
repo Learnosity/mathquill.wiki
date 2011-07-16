@@ -17,6 +17,7 @@ Fonts to check out:
 ## "jGaramond":http://www.janthor.com/jGaramond/index.html "Unicode versions of Garamond...called jGaramond, covers...Mathematical Operators, ...Arrows, Number Forms, ... Greek, Greek Extended." Looks old, though
 # "Cambria Math":http://www.ascenderfonts.com/font/cambria-regular.aspxhttp://www.ascenderfonts.com/font/cambria-regular.aspx looks promising, but costs $35
 # "MathTime":http://www.pctex.com/mtpro2.html#Pricing looks _amazing_ but costs like $100+ and might not be available in Unicode
+# math fonts on "fonts2u.com":http://www.fonts2u.com/search.html?q=math
 
 Also, "cufon":http://wiki.github.com/sorccu/cufon/about is a library that renders fonts with @<canvas>@ and VML, looks pretty cool, apparently uses "RaphaelJS":http://raphaeljs.com/reference.html#registerFont, should try it out.
 
