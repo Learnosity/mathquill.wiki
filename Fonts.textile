@@ -11,7 +11,7 @@ Fonts to check out:
 # "Mozilla MathML":https://developer.mozilla.org/en/Mozilla_MathML_Project/Fonts STIX official fonts? Seems to have a lot of info, including links to Asana and a download link for the STIX beta fonts
 # "Huge list of what appear to be promising fonts":http://cg.scs.carleton.ca/~luc/math.html
     A quick search for 'unicode' turned up:
-## "Asana Math":http://openfontlibrary.org/media/files/asyropoulos/219 "Free math symbol Opentype font...with all of the Unicode math symbols" ("see also":ttp://ctan.cms.math.ca/tex-archive/fonts/Asana-Math/)
+## "Asana Math":http://openfontlibrary.org/media/files/asyropoulos/219 "Free math symbol Opentype font...with all of the Unicode math symbols" ("see also":http://ctan.cms.math.ca/tex-archive/fonts/Asana-Math/)
 ## "Phil Chastney":http://www.chastney.com/~philip/index.html "...the number of mathematical symbols is staggering."
 ## "BaKoMa":http://www.bakoma-tex.com/menu/ "TrueType (Unicode supported)"
 ## "jGaramond":http://www.janthor.com/jGaramond/index.html "Unicode versions of Garamond...called jGaramond, covers...Mathematical Operators, ...Arrows, Number Forms, ... Greek, Greek Extended." Looks old, though
