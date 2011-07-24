@@ -7,7 +7,9 @@ Getting keyboard events to work for normal and special keys, for both a tap and 
 * In most browsers,
     * it's only possible to reliably tell special keys (like arrow keys, backspace, tab etc) apart from text entry with the `keydown` event object
         * e.g. on `keypress` the keycodes for the left, up, right and down arrow keys are identical to that of `%`, `&`, `'` and `(`, respectively
-    * but it's only possible to reliably tell what character was typed by waiting and seeing what text was entered into the textarea
+    * but it's only possible to reliably tell what character was typed on `keypress`
+        * in fact even the jQuery-normalized `event.which` on `keypress` is unreliable, for example on the French keyboard the backslash `\` (crucial to MathQuill) is typed with Ctrl+Alt+8, which for all a web app can tell is a browser or OS shortcut "#11":http://github.com/laughinghan/mathquill/issues/11#issuecomment-967175
+        * we ended up waiting after `keypress` and seeing what text was entered into the textarea
 * Unfortunately,
     * some browsers, for special keys, only trigger `keydown`
     * some browsers, when you hold down a key, only repeatedly trigger `keypress`
