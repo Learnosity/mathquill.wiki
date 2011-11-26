@@ -16,7 +16,7 @@ Getting keyboard events to work for normal and special keys, for both a tap and 
 
 We provide an abstraction that is cross-browser but doesn't use browser-sniffing to hide these inconsistencies from "higher-level" handlers on math DOM nodes that actually deal with text entry and backspaces and stuff.
 
-Our cross-browser algorithm is to record `keydown` events and on `keypress`, if there's been no `keydown` since the last `keypress`, replay the recorded one. That way special keys can be handled on `keydown` without worry that it doesn't fire repeatedly when you hold down special keys. Text entry is handled by checking the contents of the textarea after `keypress`, so there are separate higher-level math DOM event handlers for `keydown` and `textInput`.
+Our cross-browser algorithm is to record `keydown` events and on `keypress`, if there's been no `keydown` since the last `keypress` of the same kind, replay the recorded one. That way special keys can be handled on `keydown` without worry that it doesn't fire repeatedly when you hold down special keys. Text entry is handled by checking the contents of the textarea after `keypress`, so there are separate higher-level math DOM event handlers for `keydown` and `textInput`.
 
 * The actual event handlers bound to the jQuery object (and hence, the HTML DOM element) of the root math element share a closured `lastKeydn` object. 
     * on `keydown`, store the event object and set the flag before triggering `keydown` in the math DOM
