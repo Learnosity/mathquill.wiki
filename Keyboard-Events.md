@@ -29,8 +29,6 @@ Our cross-browser algorithm is to record `keydown` events and on `keypress`, if 
             * They can cancel the bubbling of the event by simply not calling their parent's event handlers
         * We want the same events to bubble out of the math textboxes as would bubble out of a normal textarea, so we never return false or stop propagation on any of the textarea events, but we often want to prevent the default action, so the `.keydown()` event handler can return false to prevent default. Like normal event handlers, returning other falsy values does not work, it has to `=== false`
 
-(Out of date, might not be true anymore):
-
 Tested (and confirmed working) on Mac for Safari 4, 5, Opera 10.5, Chrome 5+, Camino 2, Firefox 3.6, 4, even OmniWeb 5.
 
 Tested (and confirmed working) on Windows for IE8.
