@@ -22,7 +22,7 @@ Our cross-browser algorithm is to record `keydown` events and on `keypress`, if 
     * on `keydown`, store the event object and set the flag before triggering `keydown` in the math DOM
     * on `keypress`, check the flag and if there's been no `keydown` since the last `keypress`, trigger `keydown` in the math DOM
         * now `setTimeout(textInput)` to wait after the `keypress` event has been handled by the browser to see if text has been entered into the textarea, and if so trigger `textInput` in the math DOM
-* The `.keydown()` and `.textInput()` event handlers inherited by all MathElements from `MathElement.prototype` just [tail call](http://en.wikipedia.org/wiki/Tail_call) the parent's `keydown`/`textInput` handler
+* The `.keydown()` and `.textInput()` event handlers inherited by all MathElements from `MathElement.prototype` just [tail call](http://en.wikipedia.org/wiki/Tail_call) the parent's `keydown`/`textInput` handler (Note: In the new architecture, instead of explicitly tail calling the parent's event handler, events are bubbled by the event triggerer and to cancel bubbling, the event handler explicitly returns `false`)
     * The root math block overrides its `keydown` and `keypress` event handlers to call the cursor's various `.write()` and `.backspace()` etc methods
     * Since the event bubbles up starting from the cursor's parent, `MathElement`s like `LatexCommandInput` can override their `keydown` and `textInput` event handlers to do stuff when the cursor is in them and the user types something
         * Such `MathElement` key event handlers that don't want to cancel the bubbling of the event are required to explicitly fake the bubbling by calling the key event handlers of their parent MathElement
