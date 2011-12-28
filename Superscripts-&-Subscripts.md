@@ -1,0 +1,1 @@
+Big Symbol (like `\sum_{i=0}^n`) CSS work: http://jsfiddle.net/YfYmk/1/
