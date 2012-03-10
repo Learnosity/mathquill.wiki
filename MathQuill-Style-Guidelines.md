@@ -52,7 +52,7 @@ if (true) return;
       baz2();
    }
 ```
-* No using `&&` as a conditional; i.e. variable && variable.method().
+* No using `&&` as a conditional; i.e. `variable && variable.method()`.
 
 # Strings
 * Strings should always use double-quotes in html/css, and single-quotes in javascript.
