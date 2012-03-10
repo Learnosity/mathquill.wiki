@@ -27,10 +27,10 @@ foo("bar", "baz", {zoo: 1});
 * No whitespace at the end of a line.
 
 # Equality
-* Always use ===. Seriously. If you use == we will flay you.
+* Always use `===`. Seriously. If you use `==` we will flay you.
 
 # Blocks
-* Braces should always be used on if/else/for/while/try, unless they are a single line.
+* Braces should always be used on `if/else/for/while/try`, unless they are a single line.
 ``` javascript
 // NO:
 if ( true )
