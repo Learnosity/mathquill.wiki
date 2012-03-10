@@ -3,7 +3,7 @@ We're pretty OCD about our code. Since you'll have to put up with our idiosyncra
 # Spacing
 * Indent your code. Tabs = 2 spaces. No exceptions
 * Use liberal spacing in your code.
-`
+``` javascript
 // No:
 if(blah==="foo"){
   foo("bar","baz",{zoo:1});
@@ -13,14 +13,14 @@ if(blah==="foo"){
 if (blah === "foo") {
   foo("bar", "baz", {zoo: 1});
 }
-`
+```
 * No parentheses padding
-`
+``` javascript
 // No:
 foo( "bar", "baz", {zoo: 1} );
 // Yes:
 foo("bar", "baz", {zoo: 1});
-`
+```
 * Opening braces are always prefixed by a space.
 * Don't use tabs at the beginning of a line.
 * Lines with nothing on them should have no whitespace.
@@ -31,7 +31,7 @@ foo("bar", "baz", {zoo: 1});
 
 # Blocks
 * Braces should always be used on if/else/for/while/try, unless they are a single line.
-`
+``` javascript
 // NO:
 if ( true )
    blah();
@@ -43,15 +43,15 @@ if ( true ) {
 
 // OKAY:
 if (true) return;
-`
+```
 * `else/else if/catch` go on the same line as the brace.
-
+``` javascript
    if ( blah ) {
       baz();
    } else {
       baz2();
    }
-
+```
 * No using `&&` as a conditional; i.e. variable && variable.method().
 
 # Strings
