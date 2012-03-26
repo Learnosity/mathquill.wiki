@@ -1,4 +1,4 @@
-_The quick-and-dirty: event bubbling is faked in the math DOM, `keypress` remembers the last `keydown` event and does `setTimeout` to check textarea contents_
+_The quick-and-dirty: fake keyboard events bubble in the math DOM, `keypress` remembers the last `keydown` event and does `setTimeout` to check textarea contents_
 
 ### Keyboard event handling control flow and API
 
