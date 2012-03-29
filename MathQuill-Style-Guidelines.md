@@ -13,7 +13,7 @@ if(blah==="foo"){
 
 // Yes:
 if (blah === "foo") {
-  foo("bar", "baz", {zoo: 1});
+  foo("bar", "baz", { zoo: 1 });
 }
 ```
 
