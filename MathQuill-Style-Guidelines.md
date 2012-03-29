@@ -33,26 +33,31 @@ foo("bar", "baz", {zoo: 1});
 * Braces should always be used on `if/else/for/while/try`, unless they are a single line.
 ``` javascript
 // NO:
-if ( true )
+if (cond)
    blah();
 
 // YES:
-if ( true ) {
+if (cond) {
    blah();
 }
 
 // OKAY:
-if (true) return;
+if (cond) return;
+if (cond) blah();
 ```
-* `else/else if/catch` go on the same line as the brace.
+* `else/else if/catch` go on the line after the close brace.
 ``` javascript
-   if ( blah ) {
-      baz();
-   } else {
-      baz2();
+   if (cond1) {
+     f1();
+   }
+   else if (cond2) {
+     f2();
+   }
+   else {
+     baz2();
    }
 ```
-* No using `&&` as a conditional; i.e. `variable && variable.method()`.
+* No using `&&` as a conditional; i.e. `variable && variable.method()`.  Use `if (variable) variable.method()` instead.
 
 # Strings
 * Strings should always use double-quotes in html/css, and single-quotes in javascript.
