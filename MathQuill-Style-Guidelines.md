@@ -1,8 +1,10 @@
 We're pretty OCD about our code. Since you'll have to put up with our idiosyncrasies to contribute to MathQuill, we figured we should write them down. Format and code samples graciously borrowed (and by borrowed I mean plagiarized) from: http://docs.jquery.com/JQuery_Core_Style_Guidelines
 
 # Spacing
-* Indent your code. Tabs = 2 spaces. No exceptions
-* A space always follows keywords and commas, and always separates oppositely-directed delimiters (like `) {`)
+* Indent your code. Soft tabs at 2 spaces. No exceptions
+* Strip all trailing whitespace, including on empty lines.
+* Make sure your files end with newlines (looking at you, TextMate users)
+* A single space always follows keywords, colons, and commas, and always separates oppositely-directed delimiters (like `) {`)
 ``` javascript
 // No:
 if(blah==="foo"){
@@ -14,34 +16,56 @@ if (blah === "foo") {
   foo("bar", "baz", {zoo: 1});
 }
 ```
+
+* The exception to this is the `function` keyword, which is always followed directly by `(`
+``` js
+// No:
+function (foo) { bar(); }
+
+// Yes:
+function(foo) { bar(); }
+```
+
 * No parentheses padding
 ``` javascript
 // No:
-foo( "bar", "baz", {zoo: 1} );
+foo( "bar", "baz", { zoo: 1 } );
 // Yes:
-foo("bar", "baz", {zoo: 1});
+foo("bar", "baz", { zoo: 1 });
 ```
 * Opening braces are always prefixed by a space.
-* Don't use tabs at the beginning of a line.
-* Lines with nothing on them should have no whitespace.
-* No whitespace at the end of a line.
+``` js
+// No:
+{a: 1, b: function() {return 2;}}
+
+// Yes:
+{ a: 1, b: function() { return 2 } }
+```
 
 # Equality
 * Always use `===`. Seriously. If you use `==` we will flay you.
+* The exception is checking for `undefined` OR `null`, in which case `== null` will work as expected.  But ask yourself if you really need this first.
 
 # Blocks
-* Braces should always be used on `if/else/for/while/try`, unless they are a single line.
+* Braces should always be used on `if/else/for/while/try`, unless they are a single line.  `if` statements with `else` blocks should always be multiple lines and have braces.
 ``` javascript
 // NO:
 if (cond)
-   blah();
+  blah();
+
+// NO:
+if (cond) { blah(); }
+
+// NO:
+if (cond) blah();
+else foo();
 
 // YES:
 if (cond) {
    blah();
 }
 
-// OKAY:
+// YES:
 if (cond) return;
 if (cond) blah();
 ```
@@ -54,10 +78,20 @@ if (cond) blah();
      f2();
    }
    else {
-     baz2();
+     f3();
    }
 ```
 * No using `&&` as a conditional; i.e. `variable && variable.method()`.  Use `if (variable) variable.method()` instead.
 
 # Strings
 * Strings should always use double-quotes in html/css, and single-quotes in javascript.
+
+# Semicolons
+* Do not rely on Javascript to insert semicolons for you.  Put them at the ends of lines, please.
+* The exception is for one-liner functions that only contain one expression or statement.
+``` js
+// Kinda clunky:
+f(function() { return g(); });
+// Better:
+f(function() { return g() });
+```
