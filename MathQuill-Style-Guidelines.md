@@ -2,7 +2,7 @@ We're pretty OCD about our code. Since you'll have to put up with our idiosyncra
 
 # Spacing
 * Indent your code. Tabs = 2 spaces. No exceptions
-* Use liberal spacing in your code.
+* A space always follows keywords and commas, and always separates oppositely-directed delimiters (like `) {`)
 ``` javascript
 // No:
 if(blah==="foo"){
