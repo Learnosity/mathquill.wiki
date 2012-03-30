@@ -3,14 +3,14 @@ We're pretty OCD about our code. Since you'll have to put up with our idiosyncra
 # Semicolons
 * Semicolons terminate all statements, including inside one-liner functions, except statement blocks.
 ```js
-// No:
+// Heresy:
 f(function() { return blah() })
 while (predicate()) {
   a = x.something()
   b += a
 };
 
-// Yes:
+// Sacred:
 f(function() { return blah(); });
 while (predicate()) {
   a = x.something();
@@ -24,12 +24,12 @@ while (predicate()) {
 * Make sure your files end with newlines (looking at you, TextMate users)
 * A single space always follows keywords, colons, and commas, and always separates oppositely-directed delimiters (like `) {`)
 ``` javascript
-// No:
+// Heresy:
 if(blah==="foo"){
   foo("bar","baz",{zoo:1});
 }
 
-// Yes:
+// Sacred:
 if (blah === "foo") {
   foo("bar", "baz", { zoo: 1 });
 }
@@ -37,27 +37,27 @@ if (blah === "foo") {
 
 * The exception to this is the `function` keyword, which is always followed directly by `(`
 ``` js
-// No:
+// Heresy:
 function (foo) { bar(); }
 
-// Yes:
+// Sacred:
 function(foo) { bar(); }
 ```
 
 * No parentheses padding
 ``` javascript
-// No:
+// Heresy:
 foo( "bar", "baz", { zoo: 1 } );
 
-// Yes:
+// Sacred:
 foo("bar", "baz", { zoo: 1 });
 ```
 * Opening braces are always prefixed by a space.
 ``` js
-// No:
+// Heresy:
 {a: 1, b: function() {return 2;}}
 
-// Yes:
+// Sacred:
 { a: 1, b: function() { return 2 } }
 ```
 
@@ -68,23 +68,23 @@ foo("bar", "baz", { zoo: 1 });
 # Blocks
 * Braces should always be used on `if/else/for/while/try`, unless they are a single line.  `if` statements with `else` blocks should always be multiple lines and have braces.
 ``` javascript
-// NO:
+// Heresy:
 if (cond)
   blah();
 
-// NO:
+// Heresy:
 if (cond) { blah(); }
 
-// NO:
+// Heresy:
 if (cond) blah();
 else foo();
 
-// YES:
+// Sacred:
 if (cond) {
    blah();
 }
 
-// YES:
+// Sacred:
 if (cond) return;
 if (cond) blah();
 ```
