@@ -48,6 +48,7 @@ function(foo) { bar(); }
 ``` javascript
 // No:
 foo( "bar", "baz", { zoo: 1 } );
+
 // Yes:
 foo("bar", "baz", { zoo: 1 });
 ```
