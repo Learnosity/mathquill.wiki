@@ -1,5 +1,23 @@
 We're pretty OCD about our code. Since you'll have to put up with our idiosyncrasies to contribute to MathQuill, we figured we should write them down. Format and code samples graciously borrowed (and by borrowed I mean plagiarized) from: http://docs.jquery.com/JQuery_Core_Style_Guidelines
 
+# Semicolons
+* Semicolons terminate all statements, including inside one-liner functions, except statement blocks.
+```js
+// No:
+f(function() { return blah() })
+while (predicate()) {
+  a = x.something()
+  b += a
+};
+
+// Yes:
+f(function() { return blah(); });
+while (predicate()) {
+  a = x.something();
+  b += a;
+}
+```
+
 # Spacing
 * Indent your code. Soft tabs at 2 spaces. No exceptions
 * Strip all trailing whitespace, including on empty lines.
@@ -85,13 +103,3 @@ if (cond) blah();
 
 # Strings
 * Strings should always use double-quotes in html/css, and single-quotes in javascript.
-
-# Semicolons
-* Do not rely on Javascript to insert semicolons for you.  Put them at the ends of lines, please.
-* The exception is for one-liner functions that only contain one expression or statement.
-``` js
-// Kinda clunky:
-f(function() { return g(); });
-// Better:
-f(function() { return g() });
-```
