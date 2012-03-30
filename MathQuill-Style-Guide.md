@@ -19,7 +19,7 @@ while (predicate()) {
 ```
 
 # Spacing
-* Indent your code. Soft tabs at 2 spaces. No exceptions
+* Indent your code with soft tabs, 2 spaces. There should be no hard tab characters anywhere, ever.
 * Strip all trailing whitespace, including on empty lines.
 * Make sure your files end with newlines (looking at you, TextMate users)
 * A single space always follows keywords, colons, and commas, and always separates oppositely-directed delimiters (like `) {`)
