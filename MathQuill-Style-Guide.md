@@ -63,7 +63,6 @@ foo("bar", "baz", { zoo: 1 });
 
 # Equality
 * Always use `===`. Seriously. If you use `==` we will flay you.
-* The exception is checking for `undefined` OR `null`, in which case `== null` will work as expected.  But ask yourself if you really need this first.
 
 # Blocks
 * Braces should always be used on `if/else/for/while/try`, unless they are a single line.  `if` statements with `else` blocks should always be multiple lines and have braces.
