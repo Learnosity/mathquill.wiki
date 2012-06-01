@@ -54,7 +54,7 @@ Currently, MathQuill only supports a limited scripting API:
 ## Understanding The Source Code
 
 All the CSS is in `mathquill.css`. Most of it's pretty straightforward, although
-fractions and a few other things are somewhat arcane. In particular, see [[Fonts]], [[Fractions]], and [[Keyboard Events]].
+fractions and a few other things are somewhat arcane. In particular, see [[Fonts]], [[Fractions]], and [[Keyboard and Clipboard Events]].
 
 All the JavaScript that you actually want to read is in `src/`, `build/` just
 contains a cat'ed and minified version of all that.
@@ -95,7 +95,7 @@ Some comments that are too high-level to put in the code:
     + for example, `RootMathBlock.prototype.keydown()`
     + some special commands do intercept these events, though
 * Keyboard events are very inconsistent between browsers, so `rootelements.js`
-  has some complicated but very effective logic documented in [[Keyboard Events]].
+  has some complicated but very effective logic documented in [[Keyboard and Clipboard Events]].
 
 ## Open-Source License
 
