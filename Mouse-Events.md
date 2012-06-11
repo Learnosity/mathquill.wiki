@@ -1,6 +1,6 @@
 The following was last updated for v0.2, the current `master` branch of MathQuill. Much will (hopefully) change in v0.3.
 
-(This document assumes knowledge of the [[v0.2 Architecture]].)
+(This document assumes knowledge of at least the [[v0.2 Architecture]] Overview and Events sections.)
 
 * `mousedown` is the only one permanently bound to the HTML DOM (it's bound to the root element, to whom it is delegated whenever it fires on descendant HTML elements, which should each belong to some descendant math node)
     - on `mousedown`, we bind `mousemove`/`up` handlers

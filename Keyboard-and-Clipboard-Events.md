@@ -2,7 +2,7 @@ The following was last updated for v0.2, the current `master` branch of MathQuil
 
 _The quick-and-dirty: fake keyboard events bubble in the math DOM, `keypress` remembers the last `keydown` event and does `setTimeout` to check textarea contents, the selection is selected in the textarea ready to be cut or copied_
 
-(This document assumes knowledge of the [[v0.2 Architecture]].)
+(This document assumes knowledge of at least the [[v0.2 Architecture]] Overview and Events sections.)
 
 Thanks to browser inconsistencies, getting keyboard events to work for normal and special keys, for both a tap and holding down, is stupidly hard. We provide an abstraction that is cross-browser but doesn't use browser-sniffing to hide these inconsistencies from event handlers in the math tree that actually deal with math editing.
 
