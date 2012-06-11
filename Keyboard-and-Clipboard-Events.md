@@ -49,7 +49,7 @@ Our cross-browser algorithm is to record `keydown` events and on `keypress`, if 
     * on `keypress`,
         * check the flag
             * if there's been no `keydown` since the last `keypress`,
-                * It's possible for a `keypress` to happen without a `keydown` happening first if the textarea is given focus during the `keydown` of a different focusable element, i.e. by that element's `keydown` event hendler, so check if this `keypress` is the same kind as the last
+                * It's possible for a `keypress` to happen without a `keydown` happening first if the textarea is given focus during the `keydown` of a different focusable element, i.e. by that element's `keydown` event handler, so check if this `keypress` is the same kind as the last
                     * if not, ignore this `keypress`
                     * if so, trigger `keydown` in the math DOM
         * in case we're in the race condition where the user just started editing the math and the timeout of `setTextareaSelection()` hasn't run yet, clear the timeout
