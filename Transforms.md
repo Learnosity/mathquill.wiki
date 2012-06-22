@@ -9,6 +9,6 @@ Results: http://jsfiddle.net/u2GUr/3/ [<img src="IE8_matrix_filter_anti-aliasing
 
 Unfortunately I couldn't find any way to have a transparent background and still anti-alias, so I was forced to give everything stretched by the matrix filter an opaque white background. This means pages that want to give their MathQuill textbox a background color besides white, and support any IE &lt;9, need a CSS rule giving all `.mathquill-rendered-math .matrixed` (may change to `.mq-matrixed` in v0.3) elements that same background color.
 
-(Internal note: this necessitates `.selected .matrixed`'s `background` rule being `!important`, since it is likely to have lower specificity of the external rule setting the background color of the `.matrixed`.)
+(Internal note: this necessitated `.selected .matrixed`'s `background` rule being `!important`, since it is likely to have lower specificity than the external rule setting the background color of the `.matrixed`.)
 
 Transparent background attempts: http://jsfiddle.net/9V5Gs/2/ [<img src="IE8_matrix_filter_transparent_background.png" width=400 valign=middle> (Click to enlarge)](IE8_matrix_filter_transparent_background.png)
