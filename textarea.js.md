@@ -42,7 +42,7 @@ affecting this project are as follows:
         * (Opera, [Firefox 3.6 and earlier](https://developer.mozilla.org/en/DOM/KeyboardEvent#Auto-repeat_handling_prior_to_Gecko_4.0))
 
 Here's a state diagram of the event handlers' logic: [<img
-src="textarea_states.jpg" width=400 valign=middle> (Click to
+src="textarea_states.jpg" style="width:100%" valign=middle> (Click to
 enlarge)](textarea_states.jpg)
 
 This is simpler than it looks, there's a lot of duplication because the
