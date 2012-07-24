@@ -52,7 +52,36 @@ very little code.
 To be a bit more verbose, consider the following 4 states that the
 textarea could be in:
 
-- Empty
-- Containing a single character that was just typed
-- Containing text that was just pasted in
-- Containing a selection
+- **Empty**: `textarea.val() === ''`
+- **Char Typed**: Possibly containing a single character that was just
+  typed, or else empty
+- **Paste**: Possibly containing text that was just pasted in, or else
+  empty
+- **Selection**: Possibly containing a selection, or else empty
+
+In each of these states, it's possible for a `keydown`, `keypress`, or
+`paste` event to fire, for the `select` method of the textarea manager
+to be called, and in the case of **Paste** or **Char Typed**, for a
+timeout to fire.
+
+Note that with a few exceptions described below (but not shown in the
+diagram),
+- a `keydown` event always ends with the textarea in the **Empty** state,
+- a `keypress` event always ends in the **Char Typed** state,
+- a `paste` event always ends in the **Paste** state,
+- a `select` method call always ends in the **Selection** state,
+- and a timeout firing always ends in the **Empty** state.
+
+For the events, we bind event handlers that get called immediately
+before the change to the textarea actually happens. For the `select`
+method and the timeout, we define them, so we can do whatever we want
+before actually selecting or emptying the textarea.
+
+- From **Empty**,
+    + on `keydown`, the textarea stays **Empty**, just want to call the
+      `keyCallback`
+    + immediately after `keypress`, a **Char** is **Typed** in the
+      textarea
+    + immediately after `paste`, text is **Paste**d into the textarea
+    + when `select()` is called, the textarea is set to contain the
+      **Selection** passed as an argument
