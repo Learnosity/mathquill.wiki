@@ -19,9 +19,9 @@ As of 2013/4/17, all the GitHub Issues have been labelled according to the follo
     + **Hard**, **Hard as Hell**: trivial or straightforward. Really. Please, go take a swing at one of these right now, it'll take you no time at all
 - <big>**Gray:**</big> topic
     + **Compat**: browser compatibility
-    + **Key Events**: cross-browser key events shitshow, isolated into `textarea.js` starting in #87
+    + **Key Events**: cross-browser key events shitshow, isolated into `textarea.js` starting in [#87](https://github.com/mathquill/mathquill/issues/87)
     + **Parser**: bugs in and refactors of the isolated parser combinator micro-library, `parser.js`, in generality as a parser combinator library, ignoring the specifics of LaTeX parsing
-    + **LaTeX parsing**: bugs in actual MathQuill LaTeX parsing; mostly centralized to `latex.js` by #99
+    + **LaTeX parsing**: bugs in actual MathQuill LaTeX parsing; mostly centralized to `latex.js` by [#99](https://github.com/mathquill/mathquill/issues/99)
     + **LatexCommandInput**: bugs in `LatexCommandInput`
     + **Text**: bugs with text "mode", in `TextBlock` and `RootTextBlock`
     + **Visual**: visual rather than behavioral bugs; no exceptions thrown, tree still well-formed; especially if a purely cosmetic issue, or a CSS-only fix
