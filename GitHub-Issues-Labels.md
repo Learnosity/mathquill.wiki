@@ -28,3 +28,5 @@ As of 2013/4/17, all the GitHub Issues have been labelled according to the follo
 - <big>Closed Issues Only</big>
     + <big>**Black,**</big> **IgnoreMe**: (in the actual issues list, extra gray for some reason) created by mistake, pretend deleted. There should be no other labels, so as not to affect label statistics
     + <big>**Yellow,**</big> **Archived**:  don't want to delete the branch and lose the commits/code/work forever, don't want to clutter up the branches list, so PR just to close it and delete the branch, [they keep around a "Restore" button accessible from the closed PR](https://github.com/blog/1335-tidying-up-after-pull-requests)
+
+The statistics by topic are actually quite interesting, for example, it's unsurprising that **Key Events** clocked in a solid 18 issues, and unsurprising that **Text** would also have many issues, but I thought, "no way it would have as many as the shitshow **Key Events** was!" I thought wrong, **Text** has 22 issues and climbing. - @laughinghan, 2013/4/19
