@@ -3,6 +3,11 @@ There's 3 groups of pieces: the **backbone**, the **adaptors**, and the **comman
 - The **backbone** exposes `Cursor` to the adaptors, whose methods (representing high-level edit actions) call the appropriate methods on nodes in the edit tree, whose interfaces are defined by the backbone. The backbone also exposes a global registry of character and LaTeX commands that the adaptors may insert at the cursor's position, or in place of the current selection.
 - The **commands** are subclasses of `Node` like `Fraction` that implement the edit tree node interfaces and register themselves with the registry.
 
+[ Other possible names:
+- Instead of "adaptors", I thought of "frontends", "interfaces", and "interface controllers" first; "interface controller" is too long, "interface" has other meanings, and "frontend" implies a "backend", but the backbone and commands together make the backend
+- Instead of "backbone", I'm also ok with "core" and "framework, though "core" is kinda vague
+- I don't really like "commands", but I can't think of anything better... ]
+
 ### Dependency Graph
 ![Dependency Graph](http://zwibbler.com/shared/3582.png)
 
