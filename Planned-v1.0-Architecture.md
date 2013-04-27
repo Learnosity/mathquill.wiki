@@ -1,15 +1,10 @@
-There's 3 groups of pieces: the **core**, the **adaptors**, and the **commands**.
-- The **adaptors** listen for browser events or expose the public API, and call methods on `Cursor` representing high-level edit actions like `moveLeft` or `backspace`.
-- The **core** exposes `Cursor` to the adaptors, whose methods (representing high-level edit actions) call the appropriate methods on nodes in the edit tree, whose interfaces are defined by the core. The core also exposes a global registry of character and LaTeX commands that the adaptors may insert at the cursor's position, or in place of the current selection.
+There's 3 groups of pieces: the **core**, the **controllers**, and the **commands**.
+- The **controllers** listen for browser events or expose the public API, and call methods on `Cursor` representing high-level edit actions like `moveLeft` or `backspace`.
+- The **core** exposes `Cursor` to the controllers, whose methods (representing high-level edit actions) call the appropriate methods on nodes in the edit tree, whose interfaces are defined by the core. The core also exposes a global registry of character and LaTeX commands that the controllers may insert at the cursor's position, or in place of the current selection.
 - The **commands** are subclasses of `Node` like `Fraction` that implement the edit tree node interfaces and register themselves with the registry.
 
-[ Other possible names:
-- Instead of "adaptors", I thought of "frontends", "interfaces", and "interface controllers" first; "interface controller" is too long, "interface" has other meanings, and "frontend" implies a "backend", but the core and commands together make the backend
-- Instead of "core", "backbone" is punchier but already means something in JS-land (as pointed out by Jay), while "framework" feels like it accurately describes the tree
-- I don't really like "commands", but I can't think of anything better... ]
-
 ### Dependency Graph
-![Dependency Graph](http://zwibbler.com/shared/3585.png)
+![Dependency Graph](http://zwibbler.com/shared/3586.png)
 
 ### Core
 - `tree.js`: no deps
@@ -35,7 +30,7 @@ There's 3 groups of pieces: the **core**, the **adaptors**, and the **commands**
     + concrete subclasses of `Node` implementing the behavior of a text block, plus a root node class `RootTextBlock`
     + like what it is as of 0218612e4126bca791f1c396fae2277778576790, plus a `RootTextBlock`, like from `rootelements.js` but not a fugly hack
 
-### Adaptors
+### Controllers
 - `api.js`: depends on `cursor.js`, `commands.js`, `latex.js`
     + exposed public API, including creating math and text fields, and static math
         * API includes parsing LaTeX into math and writing it with cursor
@@ -48,7 +43,7 @@ There's 3 groups of pieces: the **core**, the **adaptors**, and the **commands**
         * all the textarea event handlers are browser-independent, cross-browser differences are isolated to `textarea.js`
     + hopefully will have most of the event stuff from `createRoot`, plus like all of `RootMathBlock::onKey`, from 0218612e4126bca791f1c396fae2277778576790
 
-##### Adaptor Utils
+##### Controller Utils
 - `textarea.js`: no deps
     + an abstraction layer wrapping the textarea in an object with methods to manipulate and listen to events on, that hides all the nasty cross-browser incompatibilities behind a uniform API
         * Design goal: This is a *HARD* internal abstraction barrier. Cross-browser inconsistencies are not allowed to leak through and be dealt with by event handlers. All future cross-browser issues that arise must be dealt with here, and if necessary, the API updated.
