@@ -27,13 +27,13 @@ There's 3 groups of pieces: the **backbone**, the **adaptors**, and the **comman
 ### Commands
 - `math.js`: depends on `cursor.js`, `commands.js`
     + abstract base classes of math nodes `MathCommand` and `MathBlock`, and a concrete root node class `RootMathBlock`
-    + like what it is as of 0218612e4126bca791f1c396fae2277778576790, plus a `RootMathBlock`, like from `src/rootelements.js` but without `onKey`
+    + like what it is as of 0218612e4126bca791f1c396fae2277778576790, plus a `RootMathBlock`, like from `rootelements.js` but without `onKey`
 - `math/*.js`: depends on `math.js`
     + concrete subclasses of `Node` implementing behavior specific to each math command
     + pretty much what `commands.js` is as of 0218612e4126bca791f1c396fae2277778576790, but split across multiple files, grouped logically
 - `text.js`: depends on `cursor.js`, `commands.js`
     + concrete subclasses of `Node` implementing the behavior of a text block, plus a root node class `RootTextBlock`
-    + like what it is as of 0218612e4126bca791f1c396fae2277778576790, plus a `RootTextBlock`, like from `src/rootelements.js` but not a fugly hack
+    + like what it is as of 0218612e4126bca791f1c396fae2277778576790, plus a `RootTextBlock`, like from `rootelements.js` but not a fugly hack
 
 ### Adaptors
 - `api.js`: depends on `cursor.js`, `commands.js`, `latex.js`
