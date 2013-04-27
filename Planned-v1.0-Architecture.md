@@ -58,3 +58,7 @@ There's 3 groups of pieces: the **backbone**, the **adaptors**, and the **comman
 - `parser.js`: no deps
     + monadic parser combinator library, used to write `latex.js` in such a way that when a LaTeX command is encountered, the stream can be handed to it to be parsed by it arbitrarily
     + was copied out to https://github.com/jayferd/parsimmon#readme, should probably just use that as an `npm` dependency
+
+Discussion
+----------
+I'm not sure this can actually work, currently `publicapi.js` and `rootelements.js` both hardcode in `Root{Math,Text}Block`, I'm hoping some kind of like, `RootCmds` registry in `commands.js` will work.
