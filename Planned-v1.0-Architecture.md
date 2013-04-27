@@ -40,7 +40,7 @@ There's 3 groups of pieces: the **backbone**, the **adaptors**, and the **comman
     + exposed public API, including creating math and text fields, and static math
         * API includes parsing LaTeX into math and writing it with cursor
         * writing depends on the commands registry having been populated by the commands (blue arrows)
-    + like what is in #104, but, y'know, without the ridiculous `setMathQuillDot` and `createRoot`
+    + like what `publicapi.js` is in #104, but, y'know, without the ridiculous `setMathQuillDot` and `createRoot`
 - `events.js`: depends on `cursor.js`, `commands.js`, `latex.js`, `textarea.js`
     + the actual typing interaction, by dealing with the actual browser events
         * writing depends on the commands registry having been populated by the commands (blue arrows)
