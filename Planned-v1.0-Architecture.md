@@ -41,7 +41,7 @@ There's 3 groups of pieces: the **core**, the **controllers**, and the **command
         * writing depends on the commands registry having been populated by the commands (blue arrows)
         * including pasting, which requires parsing pasted LaTeX
         * all the textarea event handlers are browser-independent, cross-browser differences are isolated to `textarea.js`
-    + hopefully will have most of the event stuff from `createRoot`, plus like [all of <tt>RootMathBlock::onKey</tt> from <tt>0218612</tt>](https://github.com/mathquill/mathquill/blob/0218612e4126bca791f1c396fae2277778576790/src/rootelements.js#L213-L348)
+    + hopefully will have most of the event stuff [from <tt>createRoot</tt>](https://github.com/mathquill/mathquill/blob/0218612e4126bca791f1c396fae2277778576790/src/rootelements.js#L5-L194), plus like [all of <tt>RootMathBlock::onKey</tt>](https://github.com/mathquill/mathquill/blob/0218612e4126bca791f1c396fae2277778576790/src/rootelements.js#L213-L348), from [<tt>0218612</tt>](https://github.com/mathquill/mathquill/commit/0218612e4126bca791f1c396fae2277778576790)
 
 ##### Controller Utils
 - `textarea.js`: no deps
