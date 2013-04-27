@@ -62,3 +62,5 @@ There's 3 groups of pieces: the **backbone**, the **adaptors**, and the **comman
 Discussion
 ----------
 I'm not sure this can actually work, currently `publicapi.js` and `rootelements.js` both hardcode in `Root{Math,Text}Block`, I'm hoping some kind of like, `RootCmds` registry in `commands.js` will work.
+
+I'm also iffy on the thing where the LaTeX parser isn't part of the backbone/MathQuill core but every command has to implement `Node::parser()`. I'm thinking of having a 4th kind of piece: an "extension", a term I like because it doesn't imply being self-contained like "add-on" does, which, say, `Node::parser()` and `Node::text()` and maybe even `Node::latex()` would be. The idea being that an extension isn't part of MathQuill core, but nodes can implement a protocol to support extended functionality (extended past provided by core, that is). I don't think that's possible with LaTeX commands since I think the command registry has to lookup based on that, but that'd be nice too.
