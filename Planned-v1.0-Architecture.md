@@ -9,39 +9,39 @@ There's 3 groups of pieces: the **core**, the **controllers**, and the **command
 ### Core
 - `tree.js`: no deps
     + base classes of the edit tree: only doing tree manipulation with these `adopt`/`disown` methods guarantees well-formedness of the tree
-    + almost exactly what it is as of 0218612e4126bca791f1c396fae2277778576790
+    + almost exactly [what it is as of <tt>0218612</tt>](https://github.com/mathquill/mathquill/blob/0218612e4126bca791f1c396fae2277778576790/src/tree.js)
 - `cursor.js`: depends on `tree.js`
     + `Cursor` and `Selection` subclasses of `Point` and `Fragment`, respectively, representing the current cursor or selection position in each edit tree
         * sort of singletons, since there should only be one per edit tree and no two instances should ever interact, but technically not singletons since there may be any number of instances per JS environment
     + `Cursor` exposes methods representing high-level edit actions on the edit tree, implemented in terms of delegating to the appropriate method on the appropriate surrounding `Node`
-    + pretty much what it is as of 0218612e4126bca791f1c396fae2277778576790
+    + pretty much [what it is as of <tt>0218612</tt>](https://github.com/mathquill/mathquill/blob/0218612e4126bca791f1c396fae2277778576790/src/cursor.js)
 - `commands.js`: no deps
-    + NOT what is in `commands.js` as of 0218612e4126bca791f1c396fae2277778576790, except maybe the first line of code
+    + NOT what is in `commands.js` as of [<tt>0218612</tt>](https://github.com/mathquill/mathquill/commit/0218612e4126bca791f1c396fae2277778576790), except maybe the first line of code, [<tt>0218612</tt>/src/commands.js#L5](https://github.com/mathquill/mathquill/blob/0218612e4126bca791f1c396fae2277778576790/src/commands.js#L5)
     + will have a global registry of character and LaTeX commands for dependency inversion, so that commands can be defined independently of feature modules like LaTeX parsing that use them; may be as simple as just `var CharCmds = {}, LatexCmds = {};`
 
 ### Commands
 - `math.js`: depends on `cursor.js`, `commands.js`
     + abstract base classes of math nodes `MathCommand` and `MathBlock`, and a concrete root node class `RootMathBlock`
-    + like what it is as of 0218612e4126bca791f1c396fae2277778576790, plus a `RootMathBlock`, like from `rootelements.js` but without `onKey`
+    + like [what it is as of <tt>0218612</tt>](https://github.com/mathquill/mathquill/blob/0218612e4126bca791f1c396fae2277778576790/src/math.js), plus a `RootMathBlock`, like [from <tt>rootelements.js</tt>](https://github.com/mathquill/mathquill/blob/0218612e4126bca791f1c396fae2277778576790/src/rootelements.js#L196) but without `onKey`
 - `math/*.js`: depends on `math.js`
     + concrete subclasses of `Node` implementing behavior specific to each math command
-    + pretty much what `commands.js` is as of 0218612e4126bca791f1c396fae2277778576790, but split across multiple files, grouped logically
+    + pretty much [what <tt>commands.js</tt> is as of <tt>0218612</tt>](https://github.com/mathquill/mathquill/blob/0218612e4126bca791f1c396fae2277778576790/src/commands.js), but split across multiple files, grouped logically
 - `text.js`: depends on `cursor.js`, `commands.js`
     + concrete subclasses of `Node` implementing the behavior of a text block, plus a root node class `RootTextBlock`
-    + like what it is as of 0218612e4126bca791f1c396fae2277778576790, plus a `RootTextBlock`, like from `rootelements.js` but not a fugly hack
+    + like [what it is as of <tt>0218612</tt>](https://github.com/mathquill/mathquill/blob/0218612e4126bca791f1c396fae2277778576790/src/text.js), plus a `RootTextBlock`, like [from <tt>rootelements.js</tt>](https://github.com/mathquill/mathquill/blob/0218612e4126bca791f1c396fae2277778576790/src/rootelements.js#L391-L453) but not a fugly hack
 
 ### Controllers
 - `api.js`: depends on `cursor.js`, `commands.js`, `latex.js`
     + exposed public API, including creating math and text fields, and static math
         * API includes parsing LaTeX into math and writing it with cursor
         * writing depends on the commands registry having been populated by the commands (blue arrows)
-    + like what `publicapi.js` is in #104, but, y'know, without the ridiculous `setMathQuillDot` and `createRoot`
+    + like [what <tt>publicapi.js</tt> is in #104](https://github.com/mathquill/mathquill/blob/2f4f7d6de52b5ae63e7cf5dcb34740ac4e5e5db8/src/publicapi.js), but, y'know, without the ridiculous `setMathQuillDot` and `createRoot`
 - `events.js`: depends on `cursor.js`, `commands.js`, `latex.js`, `textarea.js`
     + the actual typing interaction, by dealing with the actual browser events
         * writing depends on the commands registry having been populated by the commands (blue arrows)
         * including pasting, which requires parsing pasted LaTeX
         * all the textarea event handlers are browser-independent, cross-browser differences are isolated to `textarea.js`
-    + hopefully will have most of the event stuff from `createRoot`, plus like all of `RootMathBlock::onKey`, from 0218612e4126bca791f1c396fae2277778576790
+    + hopefully will have most of the event stuff from `createRoot`, plus like [all of <tt>RootMathBlock::onKey</tt> from <tt>0218612</tt>](https://github.com/mathquill/mathquill/blob/0218612e4126bca791f1c396fae2277778576790/src/rootelements.js#L213-L348)
 
 ##### Controller Utils
 - `textarea.js`: no deps
@@ -49,7 +49,7 @@ There's 3 groups of pieces: the **core**, the **controllers**, and the **command
         * Design goal: This is a *HARD* internal abstraction barrier. Cross-browser inconsistencies are not allowed to leak through and be dealt with by event handlers. All future cross-browser issues that arise must be dealt with here, and if necessary, the API updated.
 - `latex.js`: depends on `parser.js`
     + just a LaTeX math parser, not all the LaTeX-related code, needs a better name
-    + pretty much what it is as of 0218612e4126bca791f1c396fae2277778576790, but maybe with a text mode parser too, like from `RootTextBlock::parser`
+    + pretty much [what it is as of <tt>0218612</tt>](https://github.com/mathquill/mathquill/blob/0218612e4126bca791f1c396fae2277778576790/src/latex.js), but maybe with a text mode parser too, like [from <tt>RootTextBlock::renderLatex</tt>](https://github.com/mathquill/mathquill/blob/0218612e4126bca791f1c396fae2277778576790/src/rootelements.js#L392-L436)
 - `parser.js`: no deps
     + monadic parser combinator library, used to write `latex.js` in such a way that when a LaTeX command is encountered, the stream can be handed to it to be parsed by it arbitrarily
     + was copied out to https://github.com/jayferd/parsimmon#readme, should probably just use that as an `npm` dependency
