@@ -47,12 +47,14 @@ There's 3 groups of pieces: the **core**, the **controllers**, and the **command
 - `textarea.js`: no deps
     + an abstraction layer wrapping the textarea in an object with methods to manipulate and listen to events on, that hides all the nasty cross-browser incompatibilities behind a uniform API
         * Design goal: This is a *HARD* internal abstraction barrier. Cross-browser inconsistencies are not allowed to leak through and be dealt with by event handlers. All future cross-browser issues that arise must be dealt with here, and if necessary, the API updated.
+    + exactly [what it is as of <tt>0218612</tt>](https://github.com/mathquill/mathquill/blob/0218612e4126bca791f1c396fae2277778576790/src/textarea.js)
 - `latex.js`: depends on `parser.js`
     + just a LaTeX math parser, not all the LaTeX-related code, needs a better name
     + pretty much [what it is as of <tt>0218612</tt>](https://github.com/mathquill/mathquill/blob/0218612e4126bca791f1c396fae2277778576790/src/latex.js), but maybe with a text mode parser too, like [from <tt>RootTextBlock::renderLatex</tt>](https://github.com/mathquill/mathquill/blob/0218612e4126bca791f1c396fae2277778576790/src/rootelements.js#L392-L436)
 - `parser.js`: no deps
     + monadic parser combinator library, used to write `latex.js` in such a way that when a LaTeX command is encountered, the stream can be handed to it to be parsed by it arbitrarily
-    + was copied out to https://github.com/jayferd/parsimmon#readme, should probably just use that as an `npm` dependency
+    + exactly [what it is as of <tt>0218612</tt>](https://github.com/mathquill/mathquill/blob/0218612e4126bca791f1c396fae2277778576790/src/parser.js)
+        * in fact, was copied out to https://github.com/jayferd/parsimmon#readme, should probably just use that as an `npm` dependency
 
 Discussion
 ----------
