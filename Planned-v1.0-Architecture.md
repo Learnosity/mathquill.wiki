@@ -34,3 +34,14 @@ There's 3 groups of pieces: the **backbone**, the **adaptors**, and the **comman
 - `text.js`: depends on `cursor.js`, `commands.js`
     + concrete subclasses of `Node` implementing the behavior of a text block, plus a root node class `RootTextBlock`
     + like what it is as of 0218612e4126bca791f1c396fae2277778576790, plus a `RootTextBlock`, like from `src/rootelements.js` but not a fugly hack
+
+### Adaptors
+- `api.js`: depends on `cursor.js`, `commands.js`, `latex.js`
+    + exposed public API, including creating math and text fields, and static math
+        * API includes parsing LaTeX into math and writing it with cursor
+    + like what is in #104, but, y'know, without the ridiculous `setMathQuillDot` and `createRoot`
+- `events.js`: depends on `cursor.js`, `commands.js`, `latex.js`, `textarea.js`
+    + the actual typing interaction, by dealing with the actual browser events
+        * including pasting, which requires parsing pasted LaTeX
+        * all the textarea event handlers are browser-independent, cross-browser differences are isolated to `textarea.js`
+    + hopefully will have most of the event stuff from `createRoot`, plus like all of `RootMathBlock::onKey`, from 0218612e4126bca791f1c396fae2277778576790
