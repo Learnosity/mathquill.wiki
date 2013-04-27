@@ -1,17 +1,17 @@
-There's 3 groups of pieces: the **backbone**, the **adaptors**, and the **commands**.
+There's 3 groups of pieces: the **core**, the **adaptors**, and the **commands**.
 - The **adaptors** listen for browser events or expose the public API, and call methods on `Cursor` representing high-level edit actions like `moveLeft` or `backspace`.
-- The **backbone** exposes `Cursor` to the adaptors, whose methods (representing high-level edit actions) call the appropriate methods on nodes in the edit tree, whose interfaces are defined by the backbone. The backbone also exposes a global registry of character and LaTeX commands that the adaptors may insert at the cursor's position, or in place of the current selection.
+- The **core** exposes `Cursor` to the adaptors, whose methods (representing high-level edit actions) call the appropriate methods on nodes in the edit tree, whose interfaces are defined by the core. The core also exposes a global registry of character and LaTeX commands that the adaptors may insert at the cursor's position, or in place of the current selection.
 - The **commands** are subclasses of `Node` like `Fraction` that implement the edit tree node interfaces and register themselves with the registry.
 
 [ Other possible names:
-- Instead of "adaptors", I thought of "frontends", "interfaces", and "interface controllers" first; "interface controller" is too long, "interface" has other meanings, and "frontend" implies a "backend", but the backbone and commands together make the backend
-- Instead of "backbone", I'm also ok with "core" and "framework, though "core" is kinda vague
+- Instead of "adaptors", I thought of "frontends", "interfaces", and "interface controllers" first; "interface controller" is too long, "interface" has other meanings, and "frontend" implies a "backend", but the core and commands together make the backend
+- Instead of "core", "backbone" is punchier but already means something in JS-land (as pointed out by Jay), while "framework" feels like it accurately describes the tree
 - I don't really like "commands", but I can't think of anything better... ]
 
 ### Dependency Graph
-![Dependency Graph](http://zwibbler.com/shared/3582.png)
+![Dependency Graph](http://zwibbler.com/shared/3585.png)
 
-### Backbone
+### Core
 - `tree.js`: no deps
     + base classes of the edit tree: only doing tree manipulation with these `adopt`/`disown` methods guarantees well-formedness of the tree
     + almost exactly what it is as of 0218612e4126bca791f1c396fae2277778576790
@@ -63,4 +63,4 @@ Discussion
 ----------
 I'm not sure this can actually work, currently `publicapi.js` and `rootelements.js` both hardcode in `Root{Math,Text}Block`, I'm hoping some kind of like, `RootCmds` registry in `commands.js` will work.
 
-I'm also iffy on the thing where the LaTeX parser isn't part of the backbone/MathQuill core but every command has to implement `Node::parser()`. I'm thinking of having a 4th kind of piece: an "extension", a term I like because it doesn't imply being self-contained like "add-on" does, which, say, `Node::parser()` and `Node::text()` and maybe even `Node::latex()` would be. The idea being that an extension isn't part of MathQuill core, but nodes can implement a protocol to support extended functionality (extended past provided by core, that is). I don't think that's possible with LaTeX commands since I think the command registry has to lookup based on that, but that'd be nice too.
+I'm also iffy on the thing where the LaTeX parser isn't part of the core but every command has to implement `Node::parser()`. I'm thinking of having a 4th kind of piece: an "extension", a term I like because it doesn't imply being self-contained like "add-on" does, which, say, `Node::parser()` and `Node::text()` and maybe even `Node::latex()` would be. The idea being that an extension isn't part of MathQuill core, but nodes can implement a protocol to support extended functionality (extended past provided by core, that is). I don't think that's possible with LaTeX commands since I think the command registry has to lookup based on that, but that'd be nice too.
