@@ -133,4 +133,4 @@ if (variable) variable.method();
 ```
 
 ### Strings
-* Strings should always use double-quotes `"` in HTML/CSS, and single-quotes `'` in JavaScript.
+* Strings should always be `"double-quoted"` in HTML/CSS and `'single-quoted'` in JavaScript.
