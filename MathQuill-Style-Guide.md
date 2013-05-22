@@ -114,17 +114,23 @@ if (cond) blah();
 ```
 * `else/else if/catch` go on the line after the close brace.
 ``` javascript
-   if (cond1) {
-     f1();
-   }
-   else if (cond2) {
-     f2();
-   }
-   else {
-     f3();
-   }
+if (cond1) {
+  f1();
+}
+else if (cond2) {
+  f2();
+}
+else {
+  f3();
+}
 ```
-* No using `&&` as a conditional; i.e. `variable && variable.method()`.  Use `if (variable) variable.method()` instead.
+* No using `&&` as a conditional statement.
+```js
+// Heresy
+variable && variable.method();
+// Sacred
+if (variable) variable.method();
+```
 
 ### Strings
 * Strings should always use double-quotes in HTML/CSS, and single-quotes in JavaScript.
