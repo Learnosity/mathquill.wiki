@@ -7,7 +7,12 @@ Commits
     + When you're about to commit a big diff, think about how you'd describe the changes you made to a person, like in code review: "first I did A so C would be possible, then I did B so D would be possible, ignore this indentation change, then I did CD now that N and M are possible." Then you should commit the indentation change, A, B, and CD as 4 separate commits with `git add -p` or `-e`.
 - Commit messages are documentation, like comments but for diffs instead of functions.
     + They can't be inline like comments, but they often don't belong in one particular place in a diff anyway, they pertain to something being removed from one place and added to another. In a big diff you're about to commit, each non-contiguous sub-diff that you can describe in a self-contained way is exactly how you should break down the big diff into several logical commits, with that self-contained description as each commit message.
-    + Link to external documentation whenever you rely on any API besides ECMAScript 3 and jQuery, in the commit message at least if not a comment. Obviously, read it, too, to check for edge cases. Good engineering means getting things to work in practice _and_ in theory. Recommended docs include SitePoint, MDN, "Can I use...", W3C specs. Bonus points for permalinks. (Dark, dusty corners of ES3 and jQuery should be linked to docs, too.)
+    + Link to external documentation whenever you rely on any API besides ECMAScript 3 and jQuery, in the commit message at least if not a comment. Obviously, read it, too, to check for edge cases. Good engineering means getting things to work in practice _and_ in theory. Recommended docs include [SitePoint][] (in addition to high-quality summaries of the spec, they always have a compat table broken down by version number), [QuirksMode][], [MDN][], [Can I use...][caniuse], W3C and WHATWG specs. Bonus points for permalinks. (Dark, dusty corners of ES3 and jQuery should be linked to docs, too.)
+
+[SitePoint]: http://reference.sitepoint.com/css
+[QuirksMode]: http://quirksmode.org/compatibility.html
+[MDN]: http://developer.mozilla.org
+[caniuse]: http://caniuse.com
 
 We try to follow [standard git commit message formatting guidelines][1]:
 - first line summarizes "what changed" and as much "why" as fits
