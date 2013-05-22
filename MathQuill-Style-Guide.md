@@ -95,26 +95,21 @@ return { a: 1, b: function() { return 2; } };
 * Always use `===`. Seriously. If you use `==` we will flay you.
 
 ### Blocks
-* Braces should always be used on `if/else/for/while/try`, unless they are a single line.  `if` statements with `else` blocks should always be multiple lines and have braces.
+* Braces should always be used on `if`/`else`/`for`/`while`/`try`, unless they are a single line. If it won't fit on a single line, put it on its own line and use braces. One-liners should be short and sweet, like guards that just return early.
 ``` javascript
 // Heresy:
 if (cond)
   blah();
-
-// Heresy:
-if (cond) { blah(); }
-
-// Heresy:
-if (cond) blah();
-else foo();
 
 // Sacred:
 if (cond) {
    blah();
 }
 
+// Heresy:
+if (cond) { blah(); }
+
 // Sacred:
-if (cond) return;
 if (cond) blah();
 ```
 * `else/else if/catch` go on the line after the close brace.
