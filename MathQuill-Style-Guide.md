@@ -112,7 +112,7 @@ if (cond) { blah(); }
 // Sacred:
 if (cond) blah();
 ```
-* `else/else if/catch` go on the line after the close brace.
+* `else`/`else if`/`catch` go on the line after the close brace.
 ``` javascript
 if (cond1) {
   f1();
