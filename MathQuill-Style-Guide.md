@@ -102,4 +102,4 @@ if (cond) blah();
 * No using `&&` as a conditional; i.e. `variable && variable.method()`.  Use `if (variable) variable.method()` instead.
 
 # Strings
-* Strings should always use double-quotes in html/css, and single-quotes in javascript.
+* Strings should always use double-quotes in HTML/CSS, and single-quotes in JavaScript.
