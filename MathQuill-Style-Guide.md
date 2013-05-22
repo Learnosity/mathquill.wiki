@@ -17,7 +17,7 @@ Commits
 We try to follow [standard git commit message formatting guidelines][1]:
 - first line summarizes "what changed" and as much "why" as fits
     + 50 character soft limit, 72 character hard limit. Specifically, the last word can stick out past the 50-character-line (but not too far)
-    + "hashtags", a homegrown convention, ignore the 50 character line (but not the 72 character one)
+    + "hashtags", a homegrown convention, ignore the 50 character line (but not the 72 character line)
 - if there's a body, a blank line after the first line is mandatory
 - body obeys 72 character line length, except for stuff like URLs and pasted text like error messages that should be preserved verbatim
 - be imperative: "Fix bug" and not "Fixed bug" or "Fixes bug"
