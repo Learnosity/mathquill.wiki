@@ -1,6 +1,6 @@
 We're pretty OCD about our code. Since you'll have to put up with our idiosyncrasies to contribute to MathQuill, we figured we should write them down. Format and code samples graciously borrowed (and by borrowed I mean plagiarized) from: http://docs.jquery.com/JQuery_Core_Style_Guidelines
 
-# Semicolons
+### Semicolons
 * Semicolons terminate all statements, including inside one-liner functions, except statement blocks.
 ```js
 // Heresy:
@@ -18,7 +18,7 @@ while (predicate()) {
 }
 ```
 
-# Spacing
+### Spacing
 * Indent your code with soft tabs, 2 spaces. There should be no hard tab characters anywhere, ever.
 * Strip all trailing whitespace, including on empty lines.
 * Make sure your files end with newlines (looking at you, TextMate users)
@@ -61,10 +61,10 @@ foo("bar", "baz", { zoo: 1 });
 { a: 1, b: function() { return 2 } }
 ```
 
-# Equality
+### Equality
 * Always use `===`. Seriously. If you use `==` we will flay you.
 
-# Blocks
+### Blocks
 * Braces should always be used on `if/else/for/while/try`, unless they are a single line.  `if` statements with `else` blocks should always be multiple lines and have braces.
 ``` javascript
 // Heresy:
@@ -101,5 +101,5 @@ if (cond) blah();
 ```
 * No using `&&` as a conditional; i.e. `variable && variable.method()`.  Use `if (variable) variable.method()` instead.
 
-# Strings
+### Strings
 * Strings should always use double-quotes in HTML/CSS, and single-quotes in JavaScript.
