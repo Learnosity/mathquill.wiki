@@ -82,13 +82,13 @@ foo( "bar", "baz", { zoo: 1 } );
 // Sacred:
 foo("bar", "baz", { zoo: 1 });
 ```
-* Opening braces are always prefixed by a space.
+* Opening braces are always have a space on either side, except before a semicolon.
 ``` js
 // Heresy:
-{a: 1, b: function() {return 2;}}
+return{a: 1, b: function() {return 2;}};
 
 // Sacred:
-{ a: 1, b: function() { return 2 } }
+return { a: 1, b: function() { return 2; } };
 ```
 
 ### Equality
