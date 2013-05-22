@@ -124,7 +124,7 @@ else {
   f3();
 }
 ```
-* No using `&&` as a conditional statement.
+* Don't use `&&` as a conditional statement.
 ```js
 // Heresy
 variable && variable.method();
