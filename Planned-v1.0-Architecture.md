@@ -1,5 +1,5 @@
 Terminology:
-- The **edit tree** is MathQuill's heirarchical object representation of math and text, anologous to how the DOM represents the HTML document. (Old docs referred to this variously as the "math tree", the "fake DOM", or some combination thereof, like the "math DOM".)
+- The **edit tree** is a tree data structure to represent math and text, analogous to [the HTML DOM](http://www.w3.org/TR/html5-author/introduction.html#a-quick-introduction-to-html). (Old docs referred to this variously as the "math tree", the "fake DOM", or some combination thereof, like the "math DOM".)
 - A **control sequence** (as coined by Donald Knuth, the creator of TeX; in the LaTeX community, commonly called a "macro" or "command") is a token in TeX consisting of a backslash followed immediately by any one character, or any contiguous sequence of letters. Does stuff, for example, `\forall` prints &forall;, the mathematical symbol "for all", and `\sqrt 2` prints a square root radical and overline around the 2.
 - A **feature** is a unit or module of externally-facing functionality, exposed by the API or interacted with by typists.  
 There are 2 disjoint categories of features:
