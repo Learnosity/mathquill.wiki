@@ -5,7 +5,9 @@ These are not supported in IE &lt;9, but IE &gt;=5.5 have [Matrix Filters](http:
 - rather than stretching with the Matrix filter, which rasterizes the text first and hence results in aliasing, set a larger `font-size` which expands the text as vector images described by the font before rasterizing when shrinking with the Matrix filter
 - inspired by [this](http://www.useragentman.com/blog/2010/09/02/how-to-make-cleartype-font-face-fonts-and-css-visual-filters-play-nicely-together/), I discovered that setting an opaque background causes it to anti-alias almost perfectly (normal text is actually [even better](http://en.wikipedia.org/wiki/Subpixel_rendering), but not by that much)
 
-Results: http://jsfiddle.net/u2GUr/3/ [<img src="IE8_matrix_filter_anti-aliasing.png" width=400 valign=middle> (Click to enlarge)](IE8_matrix_filter_anti-aliasing.png)
+Results: http://jsfiddle.net/u2GUr/3/
+
+[<img src="IE8_matrix_filter_anti-aliasing.png" width=400 valign=middle> (Click to enlarge)](IE8_matrix_filter_anti-aliasing.png)
 
 Unfortunately I couldn't find any way to have a transparent background and still anti-alias, so I was forced to give everything stretched by the Matrix filter an opaque white background, and use the [Chroma Filter](http://msdn.microsoft.com/en-us/library/ms532982(v=vs.85).aspx) to make the solid background color transparent.
 
@@ -15,4 +17,6 @@ This means pages that want to give their MathQuill textbox a background color be
 
 (Internal note: this then necessitates `.selected .matrixed, .selected .matrixed-container`'s `background` rule, and all such similar rules, being `!important`, since it is likely to have lower specificity than the external rule setting the background color of the `.matrixed`. Again, problems that cascading and inheritance are supposed to solve.)
 
-Transparent background attempts: http://jsfiddle.net/9V5Gs/2/ [<img src="IE8_matrix_filter_transparent_background.png" width=400 valign=middle> (Click to enlarge)](IE8_matrix_filter_transparent_background.png)
+Transparent background attempts: http://jsfiddle.net/9V5Gs/2/
+
+[<img src="IE8_matrix_filter_transparent_background.png" width=400 valign=middle> (Click to enlarge)](IE8_matrix_filter_transparent_background.png)
