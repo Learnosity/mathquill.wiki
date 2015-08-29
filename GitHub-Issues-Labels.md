@@ -3,7 +3,7 @@ As of 2013/4/17, all the GitHub Issues have been labelled according to the follo
 - <big>**Red:**</big> bug
     + **Repro'd**: reported by a user, reproduced by a repo collaborator
     + **Known**: reported by a user, already known by repo collaborators but not yet recorded in the issue tracker
-    + **on master**: self-reported (by @laughinghan or @jayferd), live on current master
+    + **on master**: self-reported (by @laughinghan or @jneen), live on current master
 - <big>**Green:**</big> external enhancement
     + **Feature**: feature request or feature change that affects intended behavior of MathQuill
     + **Docs**: documentation issue
